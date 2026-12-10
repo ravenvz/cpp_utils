@@ -20,6 +20,7 @@ target_include_directories(${MODULE} INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../../>
 )
 
-if(ENABLE_TESTING)
+if(${PROJECT}_BUILD_TESTS)
     add_subdirectory(tests)
 endif()
+
