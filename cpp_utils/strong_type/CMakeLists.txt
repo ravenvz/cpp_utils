@@ -4,8 +4,8 @@ add_library(${MODULE} INTERFACE)
 add_library(${PROJECT}::${MODULE} ALIAS ${MODULE})
 target_link_libraries(${MODULE}
     INTERFACE
-        project_options
-        project_warnings
+        ${PROJECT}_options
+        ${PROJECT}_warnings
 )
 
 target_sources(${MODULE}

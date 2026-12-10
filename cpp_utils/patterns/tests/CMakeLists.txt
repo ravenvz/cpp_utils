@@ -17,8 +17,8 @@ target_link_libraries(${MODULE}
         patterns
         GTest::gmock_main
     INTERFACE
-        project_options
-        project_warnings
+        ${PROJECT}_options
+        ${PROJECT}_warnings
     )
 
 gtest_discover_tests(${MODULE})
