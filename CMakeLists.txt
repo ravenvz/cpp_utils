@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 3.22)
 
 set(PROJECT cpp_utils)
 
-project(${PROJECT} VERSION 1.1.12 LANGUAGES CXX)
+project(${PROJECT} VERSION 1.1.13 LANGUAGES CXX)
 
-option(BUILD_SHARED_LIBS "Enable compilation of shared libraries" OFF)
+option(${PROJECT}_BUILD_SHARED_LIBS "Enable compilation of shared libraries" OFF)
 option(ENABLE_TESTING "Enable Test Builds" OFF)
 option(ENABLE_FUZZING "Enable Fuzzing Builds" OFF)
 option(ENABLE_BENCHMARKS "Enable building of benchmarks" OFF)
@@ -55,7 +55,9 @@ enable_sanitizers(${PROJECT}_options)
 # allow for static analysis options
 include(cmake/StaticAnalyzers.cmake)
 
-if (ENABLE_TESTING)
+option(ENABLE_TESTING "Enable Test Builds" OFF)
+
+if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME AND ENABLE_TESTING)
     enable_testing()
     include(cmake/GtestDownload.cmake)
     include(GoogleTest)
